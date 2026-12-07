@@ -1,11 +1,5 @@
-interface Env {
-  ASSETS: {
-    fetch(request: Request): Promise<Response>;
-  };
-}
-
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request, env) {
     const url = new URL(request.url);
     try {
       if (url.pathname === '/api/health') {
@@ -45,4 +39,4 @@ export default {
       return Response.json({ error: 'Internal server error' }, { status: 500 });
     }
   },
-};
+} satisfies ExportedHandler<Env>;

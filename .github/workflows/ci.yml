@@ -22,9 +22,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - name: Install Playwright Chromium & run E2E suite
+      - name: Install Playwright browsers & run E2E suite
         run: |
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
           npm run test:e2e
 
   ml-verification:
