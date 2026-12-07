@@ -1,0 +1,577 @@
+{
+  "generated_at": "2026-12-07T22:59:09Z",
+  "seed": 42,
+  "dataset_summary": {
+    "total_clean_recordings": 997,
+    "stage_a_train_recordings": 723,
+    "stage_a_test_recordings": 267,
+    "catmeows_total_clips": 440,
+    "catmeows_unique_cats": 21,
+    "catmeows_train_cats": [
+      "cm_ANI01",
+      "cm_BLE01",
+      "cm_BRA01",
+      "cm_BRI01",
+      "cm_CAN01",
+      "cm_CLE01",
+      "cm_DAK01",
+      "cm_IND01",
+      "cm_JJX01",
+      "cm_LEO01",
+      "cm_MAG01",
+      "cm_MEG01",
+      "cm_NIG01",
+      "cm_NUL01",
+      "cm_REG01",
+      "cm_SPI01",
+      "cm_TIG01"
+    ],
+    "catmeows_unseen_test_cats": [
+      "cm_BAC01",
+      "cm_MAT01",
+      "cm_MIN01",
+      "cm_WHO01"
+    ]
+  },
+  "stage_a_results": {
+    "classes": [
+      "meow",
+      "purr",
+      "human_speech",
+      "background_noise",
+      "silence"
+    ],
+    "zero_shot_yamnet_4class": {
+      "accuracy": 0.779,
+      "macro_f1": 0.8399
+    },
+    "calibrated_fusion_5class": {
+      "accuracy": 0.9756,
+      "balanced_accuracy": 0.9851,
+      "macro_f1": 0.9846,
+      "ece": 0.0104,
+      "confusion_matrix": [
+        [
+          113,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          69,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          71,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          20
+        ]
+      ],
+      "per_class": {
+        "meow": {
+          "precision": 0.9741379310344828,
+          "recall": 0.9658119658119658,
+          "f1-score": 0.9699570815450643,
+          "support": 117.0
+        },
+        "purr": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 7.0
+        },
+        "human_speech": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 69.0
+        },
+        "background_noise": {
+          "precision": 0.9466666666666667,
+          "recall": 0.9594594594594594,
+          "f1-score": 0.9530201342281879,
+          "support": 74.0
+        },
+        "silence": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 20.0
+        },
+        "accuracy": 0.975609756097561,
+        "macro avg": {
+          "precision": 0.9841609195402299,
+          "recall": 0.9850542850542852,
+          "f1-score": 0.9845954431546504,
+          "support": 287.0
+        },
+        "weighted avg": {
+          "precision": 0.975705474788738,
+          "recall": 0.975609756097561,
+          "f1-score": 0.9756392629744197,
+          "support": 287.0
+        }
+      }
+    },
+    "wikimedia_small_probe_check": [
+      {
+        "filename": "Clarita y Chacha peleando (ladridos de perros y gru\u00f1idos de gato).ogg",
+        "true_probe_label": "growl",
+        "stage_a_pred": "background_noise",
+        "stage_a_meow_prob": 0.006,
+        "yamnet_cat": 0.03,
+        "yamnet_yowl": 0.003,
+        "yamnet_growl": 0.795,
+        "yamnet_hiss": 0.001
+      },
+      {
+        "filename": "Gru\u00f1ido gato (Chacha).ogg",
+        "true_probe_label": "growl",
+        "stage_a_pred": "background_noise",
+        "stage_a_meow_prob": 0.05,
+        "yamnet_cat": 0.122,
+        "yamnet_yowl": 0.023,
+        "yamnet_growl": 0.459,
+        "yamnet_hiss": 0.003
+      },
+      {
+        "filename": "Cat hissing - Zabuhailo.wav",
+        "true_probe_label": "hiss",
+        "stage_a_pred": "background_noise",
+        "stage_a_meow_prob": 0.005,
+        "yamnet_cat": 0.001,
+        "yamnet_yowl": 0.0,
+        "yamnet_growl": 0.0,
+        "yamnet_hiss": 0.009
+      },
+      {
+        "filename": "Felis silvestris catus, aggressie, 2023-08-19 02h06, a.mp3",
+        "true_probe_label": "yowl",
+        "stage_a_pred": "background_noise",
+        "stage_a_meow_prob": 0.011,
+        "yamnet_cat": 0.01,
+        "yamnet_yowl": 0.0,
+        "yamnet_growl": 0.0,
+        "yamnet_hiss": 0.033
+      },
+      {
+        "filename": "Felis silvestris catus, aggressie, 2023-08-19 02h06, b.mp3",
+        "true_probe_label": "yowl",
+        "stage_a_pred": "meow",
+        "stage_a_meow_prob": 1.0,
+        "yamnet_cat": 0.998,
+        "yamnet_yowl": 0.81,
+        "yamnet_growl": 0.0,
+        "yamnet_hiss": 0.022
+      },
+      {
+        "filename": "Felis silvestris catus, aggressie, 2023-08-19 02h06, c.mp3",
+        "true_probe_label": "yowl",
+        "stage_a_pred": "meow",
+        "stage_a_meow_prob": 0.864,
+        "yamnet_cat": 0.998,
+        "yamnet_yowl": 0.148,
+        "yamnet_growl": 0.0,
+        "yamnet_hiss": 0.002
+      },
+      {
+        "filename": "Felis silvestris catus, aggressie, 2023-08-19 02h06, d.mp3",
+        "true_probe_label": "yowl",
+        "stage_a_pred": "meow",
+        "stage_a_meow_prob": 0.598,
+        "yamnet_cat": 0.985,
+        "yamnet_yowl": 0.705,
+        "yamnet_growl": 0.0,
+        "yamnet_hiss": 0.024
+      }
+    ]
+  },
+  "stage_b_architecture_comparison": {
+    "1_DSP_LogisticRegression": {
+      "architecture": "1_DSP_LogisticRegression",
+      "param_count": 141,
+      "cv_5fold_cat_disjoint": {
+        "accuracy": 0.5238,
+        "balanced_accuracy": 0.4816,
+        "macro_f1": 0.4775,
+        "ece": 0.2049
+      },
+      "held_out_unseen_cats": {
+        "accuracy": 0.5673,
+        "balanced_accuracy": 0.5451,
+        "macro_f1": 0.5398,
+        "ece": 0.1915,
+        "temperature": 1.0,
+        "confusion_matrix": [
+          [
+            16,
+            13,
+            3
+          ],
+          [
+            3,
+            32,
+            6
+          ],
+          [
+            13,
+            7,
+            11
+          ]
+        ],
+        "per_class": {
+          "brushing": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 32.0
+          },
+          "isolation": {
+            "precision": 0.6153846153846154,
+            "recall": 0.7804878048780488,
+            "f1-score": 0.6881720430107527,
+            "support": 41.0
+          },
+          "waiting_for_food": {
+            "precision": 0.55,
+            "recall": 0.3548387096774194,
+            "f1-score": 0.43137254901960786,
+            "support": 31.0
+          },
+          "accuracy": 0.5673076923076923,
+          "macro avg": {
+            "precision": 0.5551282051282052,
+            "recall": 0.545108838185156,
+            "f1-score": 0.5398481973434536,
+            "support": 104.0
+          },
+          "weighted avg": {
+            "precision": 0.5603920118343196,
+            "recall": 0.5673076923076923,
+            "f1-score": 0.5537269498370068,
+            "support": 104.0
+          }
+        },
+        "selective_coverage_p50": 0.9231,
+        "selective_accuracy_p50": 0.5938
+      }
+    },
+    "2_YAMNet_Embeddings_Linear": {
+      "architecture": "2_YAMNet_Embeddings_Linear",
+      "param_count": 9219,
+      "cv_5fold_cat_disjoint": {
+        "accuracy": 0.4435,
+        "balanced_accuracy": 0.4255,
+        "macro_f1": 0.4166,
+        "ece": 0.2539
+      },
+      "held_out_unseen_cats": {
+        "accuracy": 0.4423,
+        "balanced_accuracy": 0.4398,
+        "macro_f1": 0.4392,
+        "ece": 0.2395,
+        "temperature": 1.0,
+        "confusion_matrix": [
+          [
+            15,
+            14,
+            3
+          ],
+          [
+            10,
+            19,
+            12
+          ],
+          [
+            12,
+            7,
+            12
+          ]
+        ],
+        "per_class": {
+          "brushing": {
+            "precision": 0.40540540540540543,
+            "recall": 0.46875,
+            "f1-score": 0.43478260869565216,
+            "support": 32.0
+          },
+          "isolation": {
+            "precision": 0.475,
+            "recall": 0.4634146341463415,
+            "f1-score": 0.4691358024691358,
+            "support": 41.0
+          },
+          "waiting_for_food": {
+            "precision": 0.4444444444444444,
+            "recall": 0.3870967741935484,
+            "f1-score": 0.41379310344827586,
+            "support": 31.0
+          },
+          "accuracy": 0.4423076923076923,
+          "macro avg": {
+            "precision": 0.4416166166166166,
+            "recall": 0.4397538027799633,
+            "f1-score": 0.43923717153768793,
+            "support": 104.0
+          },
+          "weighted avg": {
+            "precision": 0.4444783726033726,
+            "recall": 0.4423076923076923,
+            "f1-score": 0.4420692075614614,
+            "support": 104.0
+          }
+        },
+        "selective_coverage_p50": 0.7788,
+        "selective_accuracy_p50": 0.4321
+      }
+    },
+    "3_LogMel_2D_CNN": {
+      "architecture": "3_LogMel_2D_CNN",
+      "param_count": 38699,
+      "cv_5fold_cat_disjoint": {
+        "accuracy": 0.5536,
+        "balanced_accuracy": 0.5272,
+        "macro_f1": 0.5051,
+        "ece": 0.0888
+      },
+      "held_out_unseen_cats": {
+        "accuracy": 0.5096,
+        "balanced_accuracy": 0.4866,
+        "macro_f1": 0.4663,
+        "ece": 0.1124,
+        "temperature": 1.0,
+        "confusion_matrix": [
+          [
+            6,
+            15,
+            11
+          ],
+          [
+            2,
+            31,
+            8
+          ],
+          [
+            10,
+            5,
+            16
+          ]
+        ],
+        "per_class": {
+          "brushing": {
+            "precision": 0.3333333333333333,
+            "recall": 0.1875,
+            "f1-score": 0.24,
+            "support": 32.0
+          },
+          "isolation": {
+            "precision": 0.6078431372549019,
+            "recall": 0.7560975609756098,
+            "f1-score": 0.6739130434782609,
+            "support": 41.0
+          },
+          "waiting_for_food": {
+            "precision": 0.45714285714285713,
+            "recall": 0.5161290322580645,
+            "f1-score": 0.48484848484848486,
+            "support": 31.0
+          },
+          "accuracy": 0.5096153846153846,
+          "macro avg": {
+            "precision": 0.46610644257703077,
+            "recall": 0.4865755310778914,
+            "f1-score": 0.46625384277558196,
+            "support": 104.0
+          },
+          "weighted avg": {
+            "precision": 0.47845830639948284,
+            "recall": 0.5096153846153846,
+            "f1-score": 0.484045555893382,
+            "support": 104.0
+          }
+        },
+        "selective_coverage_p50": 0.6346,
+        "selective_accuracy_p50": 0.5455
+      }
+    },
+    "4_LogMel_CRNN_BiGRU": {
+      "architecture": "4_LogMel_CRNN_BiGRU",
+      "param_count": 39340,
+      "cv_5fold_cat_disjoint": {
+        "accuracy": 0.5863,
+        "balanced_accuracy": 0.5259,
+        "macro_f1": 0.5154,
+        "ece": 0.0705
+      },
+      "held_out_unseen_cats": {
+        "accuracy": 0.5673,
+        "balanced_accuracy": 0.5661,
+        "macro_f1": 0.5637,
+        "ece": 0.1918,
+        "temperature": 1.0,
+        "confusion_matrix": [
+          [
+            16,
+            10,
+            6
+          ],
+          [
+            5,
+            24,
+            12
+          ],
+          [
+            8,
+            4,
+            19
+          ]
+        ],
+        "per_class": {
+          "brushing": {
+            "precision": 0.5517241379310345,
+            "recall": 0.5,
+            "f1-score": 0.5245901639344263,
+            "support": 32.0
+          },
+          "isolation": {
+            "precision": 0.631578947368421,
+            "recall": 0.5853658536585366,
+            "f1-score": 0.6075949367088608,
+            "support": 41.0
+          },
+          "waiting_for_food": {
+            "precision": 0.5135135135135135,
+            "recall": 0.6129032258064516,
+            "f1-score": 0.5588235294117647,
+            "support": 31.0
+          },
+          "accuracy": 0.5673076923076923,
+          "macro avg": {
+            "precision": 0.5656055329376564,
+            "recall": 0.566089693154996,
+            "f1-score": 0.563669543351684,
+            "support": 104.0
+          },
+          "weighted avg": {
+            "precision": 0.5718156555270892,
+            "recall": 0.5673076923076923,
+            "f1-score": 0.5675173756031696,
+            "support": 104.0
+          }
+        },
+        "selective_coverage_p50": 0.9038,
+        "selective_accuracy_p50": 0.5532
+      }
+    },
+    "5_Fusion_YAMNet_DSP_MLP": {
+      "architecture": "5_Fusion_YAMNet_DSP_MLP",
+      "param_count": 307155,
+      "cv_5fold_cat_disjoint": {
+        "accuracy": 0.5387,
+        "balanced_accuracy": 0.4834,
+        "macro_f1": 0.4792,
+        "ece": 0.0462
+      },
+      "held_out_unseen_cats": {
+        "accuracy": 0.4808,
+        "balanced_accuracy": 0.4582,
+        "macro_f1": 0.4533,
+        "ece": 0.3638,
+        "temperature": 1.0,
+        "confusion_matrix": [
+          [
+            10,
+            18,
+            4
+          ],
+          [
+            6,
+            29,
+            6
+          ],
+          [
+            11,
+            9,
+            11
+          ]
+        ],
+        "per_class": {
+          "brushing": {
+            "precision": 0.37037037037037035,
+            "recall": 0.3125,
+            "f1-score": 0.3389830508474576,
+            "support": 32.0
+          },
+          "isolation": {
+            "precision": 0.5178571428571429,
+            "recall": 0.7073170731707317,
+            "f1-score": 0.5979381443298969,
+            "support": 41.0
+          },
+          "waiting_for_food": {
+            "precision": 0.5238095238095238,
+            "recall": 0.3548387096774194,
+            "f1-score": 0.4230769230769231,
+            "support": 31.0
+          },
+          "accuracy": 0.4807692307692308,
+          "macro avg": {
+            "precision": 0.47067901234567905,
+            "recall": 0.458218594282717,
+            "f1-score": 0.4533327060847592,
+            "support": 104.0
+          },
+          "weighted avg": {
+            "precision": 0.4742508648758649,
+            "recall": 0.4807692307692308,
+            "f1-score": 0.4661375592310483,
+            "support": 104.0
+          }
+        },
+        "selective_coverage_p50": 0.9712,
+        "selective_accuracy_p50": 0.4752
+      }
+    }
+  },
+  "selected_stage_b_architecture": "4_LogMel_CRNN_BiGRU",
+  "household_noise_stress_test": [
+    {
+      "snr_db": 15,
+      "stage_a_meow_recall": 0.9231,
+      "stage_b_winner_accuracy": 0.3942,
+      "stage_b_winner_macro_f1": 0.3676
+    },
+    {
+      "snr_db": 10,
+      "stage_a_meow_recall": 0.8558,
+      "stage_b_winner_accuracy": 0.3942,
+      "stage_b_winner_macro_f1": 0.3561
+    },
+    {
+      "snr_db": 5,
+      "stage_a_meow_recall": 0.7981,
+      "stage_b_winner_accuracy": 0.3846,
+      "stage_b_winner_macro_f1": 0.3398
+    }
+  ]
+}
