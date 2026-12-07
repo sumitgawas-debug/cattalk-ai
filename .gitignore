@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local environment & private credentials
+.env
+.env.*
+!.env.example
+
+# Raw downloaded audio datasets & ML caches (never commit large audio corpora or private recordings)
+ml/data/
+ml/cache/
+*.wav.tmp
+*.h5
+*.tar.gz
+*.zip
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+ml_venv/
+
+# Cloudflare local state
+.wrangler/
+.dev.vars
