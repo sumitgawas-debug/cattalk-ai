@@ -43,7 +43,7 @@ A personalized, offline-first, two-way feline bioacoustic and behavioral communi
 │   ├── scripts/        # Reproducible feature extraction, 5-arch benchmark, ONNX export
 │   ├── reports/        # Measured benchmark_results.json
 │   └── tests/          # Pytest ONNX parity & split-leakage verification
-├── worker/             # Cloudflare Workers Static Assets + /api/health entrypoint
+├── functions/          # Cloudflare Pages Function (/api/health)
 ├── e2e/                # Playwright mobile Safari/Chromium E2E suite
 └── docs/               # SOURCE_REGISTRY.md, MODEL_CARD.md, THIRD_PARTY_LICENSES.md, DEPLOYMENT.md
 ```

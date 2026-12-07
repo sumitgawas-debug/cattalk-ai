@@ -12,5 +12,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["worker", "worker-configuration.d.ts"]
+  "include": ["functions", "worker-configuration.d.ts"]
 }

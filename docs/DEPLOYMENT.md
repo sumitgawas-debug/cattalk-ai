@@ -60,10 +60,14 @@ pytest ml/tests/test_ml_pipeline.py -v
 
 ---
 
-## 5. Cloudflare Workers Static Assets Deployment
+## 5. Standalone Cloudflare Pages Deployment (`cattalk-ai.pages.dev`)
 
-This repository deploys cleanly as a frontend-first PWA with Cloudflare Workers Static Assets (`wrangler.jsonc` + `worker/index.ts` + `public/_headers`):
-- Static SPA assets (`dist/`) are served directly at the edge (`not_found_handling: "single-page-application"`).
-- `public/_headers` enforces strict Content-Security-Policy (`'wasm-unsafe-eval'` for ONNX WASM, zero external paid APIs), `Permissions-Policy`, and immutable caching for `/models/*` and `/ort/*`.
-- `/api/health` is handled by `worker/index.ts` with Workers Logs & Traces observability enabled.
-- **Hosting cost:** $0/month on Cloudflare Workers Free tier (static asset requests are free and unlimited; Worker script invocations only run for `/api/health`).
+This repository deploys cleanly as an independent Cloudflare Pages project (`wrangler.jsonc` + `functions/api/health.ts` + `public/_headers`) with its own `https://cattalk-ai.pages.dev` origin:
+- Static SPA assets (`dist/`) and SPA routes are served directly at the edge (`public/_headers` enforces strict Content-Security-Policy with `'wasm-unsafe-eval'`, `Permissions-Policy`, and immutable caching for `/models/*` and `/ort/*`).
+- `/api/health` is handled by `functions/api/health.ts`.
+- Deploy locally via:
+  ```bash
+  npm run build
+  npx wrangler pages deploy dist --project-name=cattalk-ai --branch=main
+  ```
+- **Hosting cost:** $0/month on Cloudflare Pages Free plan (unlimited static asset bandwidth; `/api/health` is only hit for explicit health probes).
